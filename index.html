@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0815">
+<title>NormalFF Key Generator</title><style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at top, #291448, #0b0815 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 23px;
+    text-align: center;
+    background: #171125;
+    border: 1px solid #493064;
+    border-radius: 22px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #b58aff;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #bdb0d0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #0d0a17;
+    border: 1px solid #594078;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #914cff, #6825d5);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.key-box {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    background: #0d0a17;
+    border: 1px dashed #a77aff;
+    border-radius: 12px;
+}
+
+.key {
+    margin: 15px 0;
+    color: #c5a5ff;
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.copy {
+    background: #302044;
+    border: 1px solid #65468d;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #cbb9e8;
+}
+
+footer {
+    margin-top: 25px;
+    color: #82748f;
+    font-size: 12px;
+}
+</style></head><body><div class="container"><div class="logo">◈ NORMALFF</div>
+
+<h1>Unique Key Generator</h1>
+
+<p>
+    Generate your NormalFF access key.
+    Each key is valid for 24 hours.
+</p>
+
+<input
+    type="text"
+    id="deviceId"
+    placeholder="Enter your Device ID"
+    autocomplete="off"
+>
+
+<button id="generateBtn">
+    GENERATE NEW KEY
+</button>
+
+<div class="key-box" id="keyBox">
+    <p>Your NormalFF Access Key</p>
+
+    <div class="key" id="keyValue"></div>
+
+    <button class="copy" id="copyBtn">
+        COPY KEY
+    </button>
+
+    <p id="expiry"></p>
+</div>
+
+<div class="status" id="status"></div>
+
+<footer>
+    © 2026 NormalFF. All rights reserved.
+</footer>
+
+</div><script>
+/*
+  IMPORTANT:
+  Replace this with your deployed Supabase Edge Function URL.
+  The backend must generate globally unique keys, store them,
+  revoke previous keys for the device, and enforce 24-hour expiry.
+*/
+const API_URL = "YOUR_SUPABASE_EDGE_FUNCTION_URL";
+
+const generateBtn = document.getElementById("generateBtn");
+const keyBox = document.getElementById("keyBox");
+const keyValue = document.getElementById("keyValue");
+const statusText = document.getElementById("status");
+
+generateBtn.addEventListener("click", async () => {
+    const deviceId = document.getElementById("deviceId").value.trim();
+
+    if (deviceId.length < 5) {
+        statusText.textContent = "Please enter a valid Device ID.";
+        return;
+    }
+
+    if (!API_URL.startsWith("https://")) {
+        statusText.textContent = "Supabase API URL is not configured yet.";
+        return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = "GENERATING...";
+    statusText.textContent = "Generating your unique key...";
+    keyBox.style.display = "none";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                action: "generate-key",
+                device_id: deviceId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.key) {
+            throw new Error(data.error || "Unable to generate key.");
+        }
+
+        keyValue.textContent = data.key;
+        keyBox.style.display = "block";
+
+        document.getElementById("expiry").textContent =
+            "Valid until: " +
+            new Date(data.expires_at).toLocaleString();
+
+        statusText.textContent = "Your new key is ready!";
+
+    } catch (error) {
+        statusText.textContent = error.message;
+    } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "GENERATE NEW KEY";
+    }
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(keyValue.textContent);
+        document.getElementById("copyBtn").textContent = "COPIED!";
+    } catch {
+        statusText.textContent = "Please copy the key manually.";
+    }
+});
+</script></body>
+</html>
