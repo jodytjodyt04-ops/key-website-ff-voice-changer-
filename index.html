@@ -1,51 +1,600 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NormalFF Access Key</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b1220;color:#edf4ff;font:16px system-ui}
-.card{width:min(100%,460px);padding:28px;border:1px solid #263650;border-radius:20px;background:#121d30}
-h1{margin:0 0 8px}.muted{color:#a8b7ce;line-height:1.5}label{display:block;margin:20px 0 8px}
-input{width:100%;padding:14px;border:1px solid #30435e;border-radius:10px;background:#0b1526;color:white;font:inherit}
-button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:10px;background:#39d0a0;color:#062219;font-weight:800;font-size:16px}
-button:disabled{opacity:.6}.result{display:none;margin-top:20px;padding:15px;background:#0b1526;border:1px solid #30435e;border-radius:12px}
-#keyText{font:700 16px monospace;overflow-wrap:anywhere;margin:10px 0}.copy{background:#29415f;color:white}.status{margin-top:16px;min-height:24px;color:#a8b7ce}.error{color:#ff8585}
-</style></head>
-<body><main class="card">
-<h1>NormalFF Access Key</h1><p class="muted">Enter your activation code to generate a 24-hour access key.</p>
-<form id="keyForm"><label for="activationCode">Activation code</label>
-<input id="activationCode" type="password" autocomplete="off" placeholder="Enter activation code" required>
-<button id="generateBtn">Generate Access Key</button></form>
-<section class="result" id="resultBox"><div>YOUR ACCESS KEY</div><div id="keyText"></div>
-<button class="copy" id="copyBtn" type="button">Copy Key</button><p class="muted" id="expiryText"></p></section>
-<div class="status" id="status" role="status"></div><p class="muted">Your key is linked to this browser. Keep it private.</p>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b0714;
+  --purple: #9b5cff;
+  --purple-light: #c49aff;
+  --card: rgba(27, 17, 46, .82);
+  --text: #f8f4ff;
+  --muted: #a99bbd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%, #32135c 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #251044 0%, transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Animated background */
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.orb {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: #8b35ff;
+  filter: blur(110px);
+  opacity: .19;
+  animation: float 12s ease-in-out infinite alternate;
+}
+
+.orb.one {
+  top: -100px;
+  left: -80px;
+}
+
+.orb.two {
+  right: -100px;
+  bottom: -100px;
+  background: #5724d8;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(90px, 70px) scale(1.3); }
+}
+
+/* Floating particles */
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c49aff;
+  box-shadow: 0 0 12px #a45cff;
+  opacity: 0;
+  animation: rise 9s linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(100vh); opacity: 0; }
+  15% { opacity: .7; }
+  85% { opacity: .5; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* Main card */
+.card {
+  width: min(100%, 450px);
+  padding: 34px 28px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(174, 119, 255, .3);
+  border-radius: 25px;
+  background: var(--card);
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, .5),
+    0 0 35px rgba(139, 70, 255, .12);
+  animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c49aff, transparent);
+  animation: shine 5s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 65% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo */
+.logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #a45cff, #5721b5);
+  box-shadow: 0 0 35px rgba(155, 92, 255, .4);
+  animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+.logo span {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+@keyframes logoGlow {
+  from { box-shadow: 0 0 18px rgba(155, 92, 255, .3); }
+  to { box-shadow: 0 0 40px rgba(155, 92, 255, .65); }
+}
+
+.header {
+  text-align: center;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  background: linear-gradient(90deg, #fff, #c59cff, #fff);
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: textShine 5s linear infinite;
+}
+
+@keyframes textShine {
+  to { background-position: 200% center; }
+}
+
+.subtitle {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Status badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 8px 13px;
+  border: 1px solid rgba(142, 255, 194, .2);
+  border-radius: 30px;
+  background: rgba(50, 200, 120, .08);
+  color: #9cf0bd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60e99b;
+  box-shadow: 0 0 10px #60e99b;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; transform: scale(.75); }
+}
+
+/* Form */
+form {
+  margin-top: 30px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #e2d4f8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  outline: none;
+  border: 1px solid #493365;
+  border-radius: 12px;
+  background: rgba(10, 6, 20, .75);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  transition: .3s;
+}
+
+input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(155, 92, 255, .12);
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 17px;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #a45cff, #702ce0, #a45cff);
+  background-size: 200% 100%;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(145, 76, 255, .35);
+  background-position: 100% 0;
+}
+
+button:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  transform: skewX(-25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  animation: buttonShine 4s infinite;
+}
+
+@keyframes buttonShine {
+  0%, 65% { left: -100%; }
+  100% { left: 150%; }
+}
+
+/* Result box */
+.result {
+  display: none;
+  margin-top: 23px;
+  padding: 19px;
+  border: 1px solid rgba(160, 103, 255, .4);
+  border-radius: 15px;
+  background: rgba(112, 44, 224, .1);
+  animation: reveal .55s ease both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-title {
+  color: #c9a8ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+#keyText {
+  margin: 15px 0;
+  color: white;
+  font-family: monospace;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.copy {
+  margin-top: 5px;
+  background: linear-gradient(110deg, #3d2860, #56318a);
+}
+
+.copy::after {
+  display: none;
+}
+
+#expiryText {
+  margin-top: 13px;
+  color: #c0add9;
+  font-size: 12px;
+}
+
+/* Messages */
+.status {
+  min-height: 25px;
+  margin-top: 17px;
+  color: #c8b5e8;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.error {
+  color: #ff858f;
+}
+
+.footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #8e7da7;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+@media(max-width: 400px) {
+  .card { padding: 28px 21px; }
+  h1 { font-size: 24px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<main class="card">
+
+  <div class="header">
+    <div class="logo"><span>NF</span></div>
+
+    <h1>NormalFF Access Key</h1>
+
+    <p class="subtitle">
+      Enter your activation code to generate your<br>
+      personal 24-hour access key.
+    </p>
+
+    <div class="badge">
+      <span class="dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </div>
+
+  <form id="keyForm">
+    <label for="activationCode">Activation Code</label>
+
+    <div class="input-wrap">
+      <input
+        id="activationCode"
+        type="password"
+        autocomplete="off"
+        placeholder="Enter your activation code"
+        required
+      >
+    </div>
+
+    <button id="generateBtn" type="submit">
+      Generate Access Key
+    </button>
+  </form>
+
+  <section class="result" id="resultBox">
+    <div class="result-title">YOUR ACCESS KEY</div>
+
+    <div id="keyText"></div>
+
+    <button class="copy" id="copyBtn" type="button">
+      Copy Access Key
+    </button>
+
+    <p id="expiryText"></p>
+  </section>
+
+  <div class="status" id="status" role="status"></div>
+
+  <div class="footer">
+    Secure access powered by NormalFF.<br>
+    Your key is linked to this browser. Keep it private.
+  </div>
+
 </main>
+
 <script>
 (() => {
-  const SUPABASE_URL = "https://smyefojyhlbvarsjqdqx.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
-  const ENDPOINT = `${SUPABASE_URL}/functions/v1/bright-responder`;
+  const SUPABASE_URL =
+    "https://smyefojyhlbvarsjqdqx.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
+
+  const ENDPOINT =
+    `${SUPABASE_URL}/functions/v1/bright-responder`;
+
   const $ = id => document.getElementById(id);
-  function deviceId(){
-    const k="normalff_device_id_v1";let id=localStorage.getItem(k);
-    if(!id){id="web_"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(k,id)}
+
+  // Background particles
+  const particles = $("particles");
+
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement("span");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDelay = Math.random() * 9 + "s";
+    p.style.animationDuration = (7 + Math.random() * 7) + "s";
+    particles.appendChild(p);
+  }
+
+  // Persistent browser/device ID
+  function deviceId() {
+    const k = "normalff_device_id_v1";
+    let id = localStorage.getItem(k);
+
+    if (!id) {
+      id = "web_" + (
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now().toString(36) +
+            Math.random().toString(36).slice(2)
+      );
+
+      localStorage.setItem(k, id);
+    }
+
     return id;
   }
-  $("keyForm").addEventListener("submit",async e=>{
-    e.preventDefault();$("resultBox").style.display="none";
-    if(SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){$("status").textContent="Add your Supabase publishable key in index.html."; $("status").className="status error";return}
-    const btn=$("generateBtn");btn.disabled=true;btn.textContent="Generating...";
-    $("status").textContent="Please wait...";$("status").className="status";
-    try{
-      const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`},body:JSON.stringify({action:"generate-key",activation_code:$("activationCode").value.trim(),device_id:deviceId()})});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok||!d.ok)throw new Error(d.error||`Request failed (${r.status})`);
-      $("keyText").textContent=d.key;$("expiryText").textContent="Expires: "+new Date(d.expires_at).toLocaleString();
-      $("resultBox").style.display="block";$("status").textContent="Key generated successfully.";
-    }catch(err){$("status").textContent=err.message||"Something went wrong";$("status").className="status error"}
-    finally{btn.disabled=false;btn.textContent="Generate Access Key"}
+
+  // Generate key
+  $("keyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    $("resultBox").style.display = "none";
+
+    if (SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
+      $("status").textContent =
+        "Add your Supabase publishable key in index.html.";
+      $("status").className = "status error";
+      return;
+    }
+
+    const btn = $("generateBtn");
+
+    btn.disabled = true;
+    btn.textContent = "Generating Your Key...";
+
+    $("status").textContent = "Connecting securely...";
+    $("status").className = "status";
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        },
+
+        body: JSON.stringify({
+          action: "generate-key",
+          activation_code: $("activationCode").value.trim(),
+          device_id: deviceId()
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok) {
+        throw new Error(
+          data.error || `Request failed (${response.status})`
+        );
+      }
+
+      $("keyText").textContent = data.key;
+
+      $("expiryText").textContent =
+        "Expires: " + new Date(data.expires_at).toLocaleString();
+
+      $("resultBox").style.display = "block";
+
+      $("status").textContent = "✓ Access key generated successfully.";
+      $("status").className = "status";
+
+    } catch (error) {
+      $("status").textContent =
+        error.message || "Something went wrong. Please try again.";
+
+      $("status").className = "status error";
+
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Generate Access Key";
+    }
   });
-  $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("keyText").textContent);$("copyBtn").textContent="Copied!";setTimeout(()=>$("copyBtn").textContent="Copy Key",1500)}catch{$("status").textContent="Copy failed. Select the key manually."}});
+
+  // Copy key
+  $("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(
+        $("keyText").textContent
+      );
+
+      $("copyBtn").textContent = "✓ Copied Successfully!";
+
+      setTimeout(() => {
+        $("copyBtn").textContent = "Copy Access Key";
+      }, 1800);
+
+    } catch {
+      $("status").textContent =
+        "Copy failed. Please select the key manually.";
+
+      $("status").className = "status error";
+    }
+  });
+
 })();
-</script></body></html>
+</script>
+
+</body>
+</html>
