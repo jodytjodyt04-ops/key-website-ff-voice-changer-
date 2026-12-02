@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0815">
 <title>NormalFF Key Generator</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;display:flex;justify-content:center;
- align-items:center;padding:20px;
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
  background:radial-gradient(circle at top,#291448,#0b0815 65%);
  color:white;font-family:Arial,sans-serif
 }
@@ -20,18 +19,18 @@ body{
  box-shadow:0 15px 50px #0008
 }
 .logo{font-size:27px;font-weight:900;color:#b58aff;margin-bottom:28px}
-h1{font-size:27px;margin-bottom:10px}
+h1{font-size:27px}
 p{color:#bdb0d0;font-size:14px;line-height:1.6}
 input{
  width:100%;padding:14px;margin-top:20px;background:#0d0a17;
- border:1px solid #594078;border-radius:10px;color:white;font-size:14px
+ border:1px solid #594078;border-radius:10px;color:white;font-size:15px
 }
 button{
  width:100%;padding:15px;margin-top:15px;border:0;border-radius:11px;
  background:linear-gradient(90deg,#914cff,#6825d5);color:white;
  font-size:15px;font-weight:bold;cursor:pointer
 }
-button:disabled{opacity:.6;cursor:not-allowed}
+button:disabled{opacity:.6}
 .key-box{
  display:none;margin-top:22px;padding:18px;background:#0d0a17;
  border:1px dashed #a77aff;border-radius:12px
@@ -42,32 +41,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
 footer{margin-top:25px;color:#82748f;font-size:12px}
 </style>
 </head>
-
 <body>
 <div class="container">
  <div class="logo">◈ NORMALFF</div>
-
  <h1>Unique Key Generator</h1>
- <p>Generate your NormalFF access key. Each key is valid for 24 hours.</p>
+ <p>Enter your activation code to generate your 24-hour access key.</p>
 
- <input
-   type="text"
-   id="activationCode"
-   placeholder="Enter Activation Code"
-   autocomplete="off"
- >
+ <input id="activationCode" placeholder="Enter Activation Code"
+ autocomplete="off">
 
- <button id="generateBtn">CONTINUE</button>
+ <button id="generateBtn">GENERATE MY KEY</button>
 
  <div class="key-box" id="keyBox">
-   <p>Your NormalFF Access Key</p>
-   <div class="key" id="keyValue"></div>
-   <button class="copy" id="copyBtn">COPY KEY</button>
-   <p id="expiry"></p>
+  <p>Your NormalFF Access Key</p>
+  <div class="key" id="keyValue"></div>
+  <button class="copy" id="copyBtn">COPY KEY</button>
+  <p id="expiry"></p>
  </div>
 
  <div class="status" id="status"></div>
-
  <footer>© 2026 NormalFF. All rights reserved.</footer>
 </div>
 
@@ -75,106 +67,77 @@ footer{margin-top:25px;color:#82748f;font-size:12px}
 const API_URL =
  "https://smyefojyhlbvarsjqdqx.supabase.co/functions/v1/bright-responder";
 
-const generateBtn = document.getElementById("generateBtn");
-const statusText = document.getElementById("status");
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const STORAGE_KEY = "normalff_device_id";
 
-const DEVICE_STORAGE_KEY = "normalff_device_id";
-
-function getDeviceId() {
- let id = localStorage.getItem(DEVICE_STORAGE_KEY);
-
- if (!id) {
-   id = crypto.randomUUID();
-   localStorage.setItem(DEVICE_STORAGE_KEY, id);
+function getDeviceId(){
+ let id = localStorage.getItem(STORAGE_KEY);
+ if(!id){
+  id = crypto.randomUUID();
+  localStorage.setItem(STORAGE_KEY,id);
  }
-
  return id;
 }
 
-async function apiRequest(payload) {
- const response = await fetch(API_URL, {
-   method: "POST",
-   headers: {
-     "Content-Type": "application/json",
-     "apikey": "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP"
-   },
-   body: JSON.stringify(payload)
- });
+const btn = document.getElementById("generateBtn");
+const status = document.getElementById("status");
 
- const data = await response.json();
+btn.addEventListener("click",async()=>{
+ const activation = document.getElementById("activationCode").value.trim();
 
- if (!response.ok) {
-   throw new Error(data.error || "Server request failed.");
+ if(!activation){
+  status.textContent = "Enter your activation code.";
+  return;
  }
 
- return data;
-}
-
-generateBtn.addEventListener("click", async () => {
- const activationCode =
-   document.getElementById("activationCode").value.trim();
-
- if (!activationCode) {
-   statusText.textContent = "Please enter your activation code.";
-   return;
- }
-
- generateBtn.disabled = true;
- generateBtn.textContent = "CONNECTING...";
- statusText.textContent = "Connecting to NormalFF server...";
+ btn.disabled = true;
+ btn.textContent = "GENERATING...";
+ status.textContent = "Please wait...";
  document.getElementById("keyBox").style.display = "none";
 
- try {
-   const deviceId = getDeviceId();
+ try{
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_KEY
+   },
+   body:JSON.stringify({
+    action:"generate-key",
+    activation_code:activation,
+    device_id:getDeviceId()
+   })
+  });
 
-   const registration = await apiRequest({
-     action: "register-device",
-     activation_code: activationCode,
-     device_id: deviceId
-   });
+  const data = await response.json();
 
-   if (!registration.success || !registration.user_id) {
-     throw new Error("Device registration failed.");
-   }
+  if(!response.ok || !data.success){
+   throw new Error(data.error || "Unable to generate key.");
+  }
 
-   statusText.textContent = "Creating your LootLabs ad session...";
+  document.getElementById("keyValue").textContent = data.key;
+  document.getElementById("expiry").textContent =
+   "Valid until: " + new Date(data.expires_at).toLocaleString();
 
-   const session = await apiRequest({
-     action: "create-ad-session",
-     user_id: registration.user_id
-   });
+  document.getElementById("keyBox").style.display = "block";
+  status.textContent = "Your key is ready!";
 
-   if (!session.success || !session.ad_url) {
-     throw new Error("Unable to create ad session.");
-   }
-
-   const adWindow = window.open(session.ad_url, "_blank");
-
-   if (!adWindow) {
-     statusText.textContent =
-       "Please allow pop-ups and click CONTINUE again.";
-     return;
-   }
-
-   statusText.textContent =
-     "Ad opened! Complete it to continue. Key generation will be enabled after server-side verification is configured.";
-
- } catch (error) {
-   statusText.textContent = error.message;
- } finally {
-   generateBtn.disabled = false;
-   generateBtn.textContent = "CONTINUE";
+ }catch(error){
+  status.textContent = error.message;
+ }finally{
+  btn.disabled = false;
+  btn.textContent = "GENERATE MY KEY";
  }
 });
 
-document.getElementById("copyBtn").addEventListener("click", async () => {
- try {
-   await navigator.clipboard.writeText(
-     document.getElementById("keyValue").textContent
-   );
-   document.getElementById("copyBtn").textContent = "COPIED!";
- } catch {
-   statusText.textContent = "Please copy the key manually.";
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(
+   document.getElementById("keyValue").textContent
+  );
+  document.getElementById("copyBtn").textContent = "COPIED!";
+ }catch{
+  status.textContent = "Copy manually, please.";
  }
 });
 </script>
