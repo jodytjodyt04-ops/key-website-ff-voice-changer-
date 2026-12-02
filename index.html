@@ -1,145 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0815">
-<title>NormalFF Key Generator</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NormalFF Access Key</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;display:flex;align-items:center;
- justify-content:center;padding:20px;
- background:radial-gradient(circle at top,#291448,#0b0815 65%);
- color:white;font-family:Arial,sans-serif
-}
-.container{
- width:100%;max-width:430px;padding:30px 23px;text-align:center;
- background:#171125;border:1px solid #493064;border-radius:22px;
- box-shadow:0 15px 50px #0008
-}
-.logo{font-size:27px;font-weight:900;color:#b58aff;margin-bottom:28px}
-h1{font-size:27px}
-p{color:#bdb0d0;font-size:14px;line-height:1.6}
-input{
- width:100%;padding:14px;margin-top:20px;background:#0d0a17;
- border:1px solid #594078;border-radius:10px;color:white;font-size:15px
-}
-button{
- width:100%;padding:15px;margin-top:15px;border:0;border-radius:11px;
- background:linear-gradient(90deg,#914cff,#6825d5);color:white;
- font-size:15px;font-weight:bold;cursor:pointer
-}
-button:disabled{opacity:.6}
-.key-box{
- display:none;margin-top:22px;padding:18px;background:#0d0a17;
- border:1px dashed #a77aff;border-radius:12px
-}
-.key{margin:15px 0;color:#c5a5ff;font-size:17px;font-weight:bold;overflow-wrap:anywhere}
-.copy{background:#302044;border:1px solid #65468d}
-.status{margin-top:15px;font-size:13px;color:#cbb9e8}
-footer{margin-top:25px;color:#82748f;font-size:12px}
-</style>
-</head>
-<body>
-<div class="container">
- <div class="logo">◈ NORMALFF</div>
- <h1>Unique Key Generator</h1>
- <p>Enter your activation code to generate your 24-hour access key.</p>
-
- <input id="activationCode" placeholder="Enter Activation Code"
- autocomplete="off">
-
- <button id="generateBtn">GENERATE MY KEY</button>
-
- <div class="key-box" id="keyBox">
-  <p>Your NormalFF Access Key</p>
-  <div class="key" id="keyValue"></div>
-  <button class="copy" id="copyBtn">COPY KEY</button>
-  <p id="expiry"></p>
- </div>
-
- <div class="status" id="status"></div>
- <footer>© 2026 NormalFF. All rights reserved.</footer>
-</div>
-
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b1220;color:#edf4ff;font:16px system-ui}
+.card{width:min(100%,460px);padding:28px;border:1px solid #263650;border-radius:20px;background:#121d30}
+h1{margin:0 0 8px}.muted{color:#a8b7ce;line-height:1.5}label{display:block;margin:20px 0 8px}
+input{width:100%;padding:14px;border:1px solid #30435e;border-radius:10px;background:#0b1526;color:white;font:inherit}
+button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:10px;background:#39d0a0;color:#062219;font-weight:800;font-size:16px}
+button:disabled{opacity:.6}.result{display:none;margin-top:20px;padding:15px;background:#0b1526;border:1px solid #30435e;border-radius:12px}
+#keyText{font:700 16px monospace;overflow-wrap:anywhere;margin:10px 0}.copy{background:#29415f;color:white}.status{margin-top:16px;min-height:24px;color:#a8b7ce}.error{color:#ff8585}
+</style></head>
+<body><main class="card">
+<h1>NormalFF Access Key</h1><p class="muted">Enter your activation code to generate a 24-hour access key.</p>
+<form id="keyForm"><label for="activationCode">Activation code</label>
+<input id="activationCode" type="password" autocomplete="off" placeholder="Enter activation code" required>
+<button id="generateBtn">Generate Access Key</button></form>
+<section class="result" id="resultBox"><div>YOUR ACCESS KEY</div><div id="keyText"></div>
+<button class="copy" id="copyBtn" type="button">Copy Key</button><p class="muted" id="expiryText"></p></section>
+<div class="status" id="status" role="status"></div><p class="muted">Your key is linked to this browser. Keep it private.</p>
+</main>
 <script>
-const API_URL =
- "https://smyefojyhlbvarsjqdqx.supabase.co/functions/v1/bright-responder";
-
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
-const STORAGE_KEY = "normalff_device_id";
-
-function getDeviceId(){
- let id = localStorage.getItem(STORAGE_KEY);
- if(!id){
-  id = crypto.randomUUID();
-  localStorage.setItem(STORAGE_KEY,id);
- }
- return id;
-}
-
-const btn = document.getElementById("generateBtn");
-const status = document.getElementById("status");
-
-btn.addEventListener("click",async()=>{
- const activation = document.getElementById("activationCode").value.trim();
-
- if(!activation){
-  status.textContent = "Enter your activation code.";
-  return;
- }
-
- btn.disabled = true;
- btn.textContent = "GENERATING...";
- status.textContent = "Please wait...";
- document.getElementById("keyBox").style.display = "none";
-
- try{
-  const response = await fetch(API_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_KEY
-   },
-   body:JSON.stringify({
-    action:"generate-key",
-    activation_code:activation,
-    device_id:getDeviceId()
-   })
-  });
-
-  const data = await response.json();
-
-  if(!response.ok || !data.success){
-   throw new Error(data.error || "Unable to generate key.");
+(() => {
+  const SUPABASE_URL = "https://smyefojyhlbvarsjqdqx.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
+  const ENDPOINT = `${SUPABASE_URL}/functions/v1/bright-responder`;
+  const $ = id => document.getElementById(id);
+  function deviceId(){
+    const k="normalff_device_id_v1";let id=localStorage.getItem(k);
+    if(!id){id="web_"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(k,id)}
+    return id;
   }
-
-  document.getElementById("keyValue").textContent = data.key;
-  document.getElementById("expiry").textContent =
-   "Valid until: " + new Date(data.expires_at).toLocaleString();
-
-  document.getElementById("keyBox").style.display = "block";
-  status.textContent = "Your key is ready!";
-
- }catch(error){
-  status.textContent = error.message;
- }finally{
-  btn.disabled = false;
-  btn.textContent = "GENERATE MY KEY";
- }
-});
-
-document.getElementById("copyBtn").addEventListener("click",async()=>{
- try{
-  await navigator.clipboard.writeText(
-   document.getElementById("keyValue").textContent
-  );
-  document.getElementById("copyBtn").textContent = "COPIED!";
- }catch{
-  status.textContent = "Copy manually, please.";
- }
-});
-</script>
-</body>
-</html>
+  $("keyForm").addEventListener("submit",async e=>{
+    e.preventDefault();$("resultBox").style.display="none";
+    if(SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){$("status").textContent="Add your Supabase publishable key in index.html."; $("status").className="status error";return}
+    const btn=$("generateBtn");btn.disabled=true;btn.textContent="Generating...";
+    $("status").textContent="Please wait...";$("status").className="status";
+    try{
+      const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`},body:JSON.stringify({action:"generate-key",activation_code:$("activationCode").value.trim(),device_id:deviceId()})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw new Error(d.error||`Request failed (${r.status})`);
+      $("keyText").textContent=d.key;$("expiryText").textContent="Expires: "+new Date(d.expires_at).toLocaleString();
+      $("resultBox").style.display="block";$("status").textContent="Key generated successfully.";
+    }catch(err){$("status").textContent=err.message||"Something went wrong";$("status").className="status error"}
+    finally{btn.disabled=false;btn.textContent="Generate Access Key"}
+  });
+  $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("keyText").textContent);$("copyBtn").textContent="Copied!";setTimeout(()=>$("copyBtn").textContent="Copy Key",1500)}catch{$("status").textContent="Copy failed. Select the key manually."}});
+})();
+</script></body></html>
