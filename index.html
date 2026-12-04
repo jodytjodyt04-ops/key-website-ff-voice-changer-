@@ -3,159 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0714">
-<title>NormalFF - Access Key</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0614">
+<title>NormalFF Access Key</title>
 
 <style>
-:root {
-  --bg:#0b0714;
-  --card:rgba(25,17,42,.88);
-  --purple:#a855f7;
-  --light:#c084fc;
-  --text:#f7f2ff;
-  --muted:#a99bbd;
-  --border:rgba(192,132,252,.18);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ background:radial-gradient(circle at 50% 30%,#241039,#0b0614 65%);
+ color:#f8f2ff;
+ font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;
 }
-* {margin:0;padding:0;box-sizing:border-box}
-body {
-  min-height:100vh;
-  font-family:Inter,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(126,34,206,.17),transparent 40%),
-    radial-gradient(ellipse at 85% 85%,rgba(147,51,234,.13),transparent 40%),
-    var(--bg);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:22px;
+.container{
+ width:100%;max-width:590px;
+ padding:45px 30px;
+ border:1px solid #563078;
+ border-radius:35px;
+ background:rgba(27,16,41,.88);
+ box-shadow:0 15px 60px #0008;
+ text-align:center;
 }
-.container {width:100%;max-width:430px}
-.card {
-  padding:36px 27px 28px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:25px;
-  backdrop-filter:blur(20px);
-  box-shadow:0 25px 80px rgba(0,0,0,.42);
-  text-align:center;
+.logo{
+ width:190px;height:190px;object-fit:contain;
+ margin-bottom:20px;
 }
-.brand-logo {
-  width:105px;height:105px;
-  object-fit:contain;
-  margin:0 auto 19px;
-  display:block;
+h1{
+ font-size:clamp(27px,6vw,42px);
+ margin-bottom:25px;
+ background:linear-gradient(90deg,#fff,#c77aff);
+ -webkit-background-clip:text;
+ color:transparent;
 }
-.heading {
-  font-size:27px;
-  font-weight:800;
-  background:linear-gradient(110deg,#fff,#d8b4fe,#a855f7);
-  -webkit-background-clip:text;
-  color:transparent;
+#status{
+ color:#c6b5d7;font-size:17px;
+ line-height:1.6;margin:20px 0;
 }
-.subtitle {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  margin:12px 0 25px;
+.box{
+ background:#100a1b;border:1px solid #43265c;
+ border-radius:25px;padding:25px 15px;
+ margin-top:25px;
 }
-.status {
-  padding:18px 12px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  background:rgba(10,6,19,.5);
+button{
+ border:0;border-radius:13px;
+ padding:15px 25px;
+ background:linear-gradient(90deg,#a020f0,#6c20cf);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;margin:10px 5px;
 }
-.status-title {font-size:14px;font-weight:800;margin-bottom:8px}
-.status-message {font-size:12px;line-height:1.7;color:var(--muted)}
-.timer-area,.key-box {display:none;margin-top:22px}
-.timer-area.show,.key-box.show {display:block}
-.timer-number {font-size:30px;font-weight:800;margin-bottom:8px}
-.key-box {
-  padding:17px;
-  border:1px solid rgba(74,222,128,.24);
-  background:rgba(34,197,94,.06);
-  border-radius:14px;
+button:disabled{opacity:.5;cursor:not-allowed}
+.key{
+ font-size:19px;font-weight:bold;
+ color:#d99cff;overflow-wrap:anywhere;
+ margin:18px 0;
 }
-.key-label {color:#86efac;font-size:11px;font-weight:800}
-.key-value {
-  font-size:17px;
-  font-weight:800;
-  word-break:break-all;
-  padding:15px 0;
+.hidden{display:none}
+.footer{
+ color:#81718f;margin-top:45px;
+ line-height:1.6;font-size:14px;
 }
-button {
-  width:100%;
-  border:0;
-  border-radius:13px;
-  padding:15px;
-  margin-top:12px;
-  background:linear-gradient(110deg,#9333ea,#a855f7,#7e22ce);
-  color:white;
-  font-family:inherit;
-  font-weight:800;
-  cursor:pointer;
-}
-button:disabled {opacity:.55}
-.copy-button {
-  background:rgba(34,197,94,.13);
-  border:1px solid rgba(74,222,128,.25);
-  color:#86efac;
-}
-.expiry {font-size:11px;color:var(--muted);margin-top:10px}
-.footer {text-align:center;margin-top:22px;font-size:11px;color:#756884}
-.footer span {color:#c084fc}
 </style>
 </head>
 
 <body>
-<main class="container">
-<section class="card">
+<div class="container">
 
-<img class="brand-logo"
-src="https://i.ibb.co/Q3mSMGDk/file-00000000bdd88211a65cc06fc2e01c40.png"
-alt="NormalFF Logo">
+<img class="logo"
+src="logo.png"
+alt="NormalFF Logo"
+onerror="this.style.display='none'">
 
-<h1 class="heading">NormalFF Access Key</h1>
+<h1>NormalFF Access Key</h1>
 
-<p class="subtitle" id="subtitle">
-Connecting to secure verification...
-</p>
+<p id="status">Connecting to secure verification...</p>
 
-<div class="status" id="statusBox">
-<div class="status-title" id="statusTitle">Please wait</div>
-<p class="status-message" id="statusMessage">
-Preparing your verification session.
-</p>
+<div class="box" id="loadingBox">
+<p id="message">Please wait...</p>
 </div>
 
-<div class="timer-area" id="timerArea">
-<div class="timer-number" id="timerNumber">20</div>
-<p class="status-message">Generating your access key...</p>
+<div class="box hidden" id="keyBox">
+<p>Your Access Key</p>
+<div class="key" id="keyText"></div>
+<button id="copyBtn" type="button">Copy Key</button>
 </div>
 
-<div class="key-box" id="keyBox">
-<div class="key-label">YOUR ACCESS KEY</div>
-<div class="key-value" id="keyValue"></div>
-<button type="button" class="copy-button" id="copyButton">
-Copy Access Key
-</button>
-<p class="expiry" id="expiryText"></p>
+<div class="box hidden" id="errorBox">
+<strong>Connection failed</strong>
+<p id="errorText" style="margin-top:12px"></p>
+<button onclick="location.reload()">Retry</button>
 </div>
 
-</section>
-
-<footer class="footer">
-Powered by <span>NormalFF</span><br>
+<div class="footer">
+Powered by <span style="color:#c77aff">NormalFF</span><br>
 Secure Access Key System
-</footer>
-</main>
+</div>
+
+</div>
 
 <script>
 "use strict";
 
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL =
 "https://smyefojyhlbvarsjqdqx.supabase.co";
 
@@ -170,163 +119,154 @@ SUPABASE_URL + "/functions/v1/bright-responder";
 
 const ACTIVATION_CODE = "NFF-00051";
 
-const statusBox = document.getElementById("statusBox");
-const statusTitle = document.getElementById("statusTitle");
-const statusMessage = document.getElementById("statusMessage");
-const subtitle = document.getElementById("subtitle");
-const timerArea = document.getElementById("timerArea");
-const timerNumber = document.getElementById("timerNumber");
+/* ELEMENTS */
+const statusEl = document.getElementById("status");
+const messageEl = document.getElementById("message");
+const loadingBox = document.getElementById("loadingBox");
 const keyBox = document.getElementById("keyBox");
-const keyValue = document.getElementById("keyValue");
-const expiryText = document.getElementById("expiryText");
-const copyButton = document.getElementById("copyButton");
+const errorBox = document.getElementById("errorBox");
 
-function status(title, message) {
-  statusTitle.textContent = title;
-  statusMessage.textContent = message;
-  statusBox.style.display = "block";
+/* DEVICE ID */
+function getDeviceId(){
+ let id = localStorage.getItem("normalff_device_id");
+
+ if(!id){
+  id = crypto.randomUUID();
+  localStorage.setItem("normalff_device_id",id);
+ }
+
+ return id;
 }
 
-function getDeviceId() {
-  let id = localStorage.getItem("normalff_device_id_v1");
+/* SHOW ERROR */
+function showError(message){
+ loadingBox.classList.add("hidden");
+ keyBox.classList.add("hidden");
+ errorBox.classList.remove("hidden");
 
-  if (!id) {
-    id = "nff-" + crypto.randomUUID();
-    localStorage.setItem("normalff_device_id_v1", id);
+ statusEl.textContent = "Verification unsuccessful";
+ document.getElementById("errorText").textContent = message;
+}
+
+/* API REQUEST */
+async function apiRequest(url,body){
+ const response = await fetch(url,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":PUBLISHABLE_KEY
+  },
+  body:JSON.stringify(body),
+  cache:"no-store"
+ });
+
+ const text = await response.text();
+
+ let data;
+ try{
+  data = JSON.parse(text);
+ }catch{
+  throw new Error("Invalid server response ("+response.status+")");
+ }
+
+ if(!response.ok){
+  throw new Error(data.error || data.message || "Server error: "+response.status);
+ }
+
+ return data;
+}
+
+/* START LOOTLABS */
+async function startLootLabs(){
+ statusEl.textContent = "Opening secure verification...";
+ messageEl.textContent = "Redirecting to verification...";
+
+ try{
+  const data = await apiRequest(START_ENDPOINT,{});
+
+  if(!data.success || !data.lootlabs_url){
+   throw new Error(data.error || "Could not create verification session");
   }
 
-  return id;
-}
+  const target = new URL(data.lootlabs_url);
 
-async function post(endpoint, payload) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": PUBLISHABLE_KEY,
-        "Authorization": "Bearer " + PUBLISHABLE_KEY
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(data.error || "Server request failed.");
-    }
-
-    return data;
-  } finally {
-    clearTimeout(timeout);
+  if(target.protocol !== "https:"){
+   throw new Error("Invalid verification URL");
   }
+
+  location.replace(target.toString());
+
+ }catch(error){
+  showError(error.message || "Failed to connect to server");
+ }
 }
 
-function showKey(data) {
-  timerArea.classList.remove("show");
-  statusBox.style.display = "none";
+/* GENERATE KEY */
+async function generateKey(clickId){
+ statusEl.textContent = "Checking your verification...";
+ messageEl.textContent = "Generating your access key...";
 
-  keyValue.textContent = data.key;
-  expiryText.textContent = data.expires_at
-    ? "Expires: " + new Date(data.expires_at).toLocaleString()
-    : "";
+ try{
+  const data = await apiRequest(KEY_ENDPOINT,{
+   action:"generate-key",
+   activation_code:ACTIVATION_CODE,
+   device_id:getDeviceId(),
+   click_id:clickId
+  });
 
-  keyBox.classList.add("show");
-  subtitle.textContent = "Your NormalFF access key is ready.";
-}
-
-async function generateKey(clickId) {
-  try {
-    status("Processing", "Validating your completed LootLabs claim.");
-
-    const data = await post(KEY_ENDPOINT, {
-      action: "generate-key",
-      activation_code: ACTIVATION_CODE,
-      device_id: getDeviceId(),
-      click_id: clickId
-    });
-
-    if (data.ok !== true || !data.key) {
-      throw new Error(data.error || "Key generation failed.");
-    }
-
-    showKey(data);
-
-    // Remove claim ID from the visible browser URL.
-    history.replaceState({}, document.title, location.pathname);
-
-  } catch (error) {
-    timerArea.classList.remove("show");
-    status("Generation failed", error.message);
+  if(data.ok !== true || !data.key){
+   throw new Error(data.error || data.message || "Key generation failed");
   }
+
+  loadingBox.classList.add("hidden");
+  errorBox.classList.add("hidden");
+  keyBox.classList.remove("hidden");
+
+  document.getElementById("keyText").textContent = data.key;
+  statusEl.textContent = "Your access key is ready!";
+
+ }catch(error){
+  showError(error.message || "Key generation failed");
+ }
 }
 
-function startCountdown(clickId) {
-  let seconds = 20;
+/* COPY KEY */
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const key = document.getElementById("keyText").textContent;
 
-  timerArea.classList.add("show");
-  statusBox.style.display = "none";
-  timerNumber.textContent = seconds;
-
-  const timer = setInterval(() => {
-    seconds--;
-    timerNumber.textContent = seconds;
-
-    if (seconds <= 0) {
-      clearInterval(timer);
-      generateKey(clickId);
-    }
-  }, 1000);
-}
-
-async function startLootLabs() {
-  try {
-    status("Opening LootLabs", "Redirecting you to the verification shortener.");
-
-    const data = await post(START_ENDPOINT, {});
-
-    if (!data.success || !data.lootlabs_url) {
-      throw new Error(data.error || "Unable to start LootLabs.");
-    }
-
-    location.replace(data.lootlabs_url);
-
-  } catch (error) {
-    status("Connection failed", error.message);
-  }
-}
-
-copyButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(keyValue.textContent);
-    copyButton.textContent = "Copied Successfully!";
-  } catch {
-    status("Copy unavailable", "Please copy your key manually.");
-  }
+ try{
+  await navigator.clipboard.writeText(key);
+  document.getElementById("copyBtn").textContent = "Copied!";
+ }catch{
+  const area = document.createElement("textarea");
+  area.value = key;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  document.getElementById("copyBtn").textContent = "Copied!";
+ }
 });
 
-// Main entry point
-(async function init() {
-  const params = new URLSearchParams(location.search);
-  const clickId = params.get("click_id");
+/* MAIN */
+async function init(){
+ const params = new URLSearchParams(location.search);
+ const clickId = params.get("click_id");
 
-  if (!clickId) {
-    await startLootLabs();
-    return;
+ if(clickId){
+  if(!/^[a-fA-F0-9-]{16,200}$/.test(clickId)){
+   showError("Invalid verification session.");
+   return;
   }
 
-  if (!/^[a-fA-F0-9-]{16,200}$/.test(clickId)) {
-    status("Invalid session", "Please restart verification.");
-    return;
-  }
+  await generateKey(clickId);
+  return;
+ }
 
-  subtitle.textContent = "Your verification session has returned.";
-  startCountdown(clickId);
-})();
+ await startLootLabs();
+}
+
+init();
 </script>
 </body>
 </html>
