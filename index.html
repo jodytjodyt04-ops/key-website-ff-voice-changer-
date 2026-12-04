@@ -1,84 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0714">
 <title>NormalFF - Access Key</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-    --bg:#0b0714;
-    --card:rgba(25,17,42,.88);
-    --purple:#a855f7;
-    --purple-light:#c084fc;
-    --text:#f7f2ff;
-    --muted:#a99bbd;
-    --border:rgba(192,132,252,.18);
-}
+:root{--bg:#0b0714;--card:rgba(25,17,42,.88);--purple:#a855f7;--light:#c084fc;--text:#f7f2ff;--muted:#a99bbd;--border:rgba(192,132,252,.18)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-    min-height:100vh;font-family:Inter,sans-serif;color:var(--text);
-    background:radial-gradient(ellipse at 15% 15%,rgba(126,34,206,.17),transparent 40%),
-    radial-gradient(ellipse at 85% 85%,rgba(147,51,234,.13),transparent 40%),var(--bg);
-    display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden
-}
+body{min-height:100vh;font-family:Inter,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 15%,rgba(126,34,206,.17),transparent 40%),radial-gradient(ellipse at 85% 85%,rgba(147,51,234,.13),transparent 40%),var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden}
 .background-glow{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(100px);opacity:.18;pointer-events:none;z-index:-1}
-.glow-one{background:#9333ea;top:-100px;left:-80px}
-.glow-two{background:#6b21a8;bottom:-100px;right:-80px}
+.glow-one{background:#9333ea;top:-100px;left:-80px}.glow-two{background:#6b21a8;bottom:-100px;right:-80px}
 .container{width:100%;max-width:430px;animation:appear .8s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-.card{
-    position:relative;padding:36px 27px 28px;background:var(--card);
-    border:1px solid var(--border);border-radius:25px;backdrop-filter:blur(20px);
-    -webkit-backdrop-filter:blur(20px);
-    box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 45px rgba(147,51,234,.08);overflow:hidden
-}
-.card:before{
-    content:"";position:absolute;top:0;left:12%;width:76%;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(216,180,254,.8),transparent)
-}
-.brand-logo{
-    width:105px;height:105px;object-fit:contain;display:block;margin:0 auto 19px;
-    animation:logoFloat 3.5s ease-in-out infinite;
-    filter:drop-shadow(0 0 16px rgba(168,85,247,.38))
-}
+.card{position:relative;padding:36px 27px 28px;background:var(--card);border:1px solid var(--border);border-radius:25px;backdrop-filter:blur(20px);box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 45px rgba(147,51,234,.08);overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,180,254,.8),transparent)}
+.brand-logo{width:105px;height:105px;object-fit:contain;display:block;margin:0 auto 19px;animation:logoFloat 3.5s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(168,85,247,.38))}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-.heading{
-    text-align:center;font-size:27px;font-weight:800;letter-spacing:-1px;
-    background:linear-gradient(110deg,#fff,#d8b4fe,#a855f7);
-    -webkit-background-clip:text;background-clip:text;color:transparent
-}
+.heading{text-align:center;font-size:27px;font-weight:800;letter-spacing:-1px;background:linear-gradient(110deg,#fff,#d8b4fe,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin:9px 0 29px}
 .label{display:block;font-size:12px;font-weight:700;color:#d8c7ec;margin-bottom:10px;letter-spacing:.5px}
-input{
-    width:100%;padding:16px 15px;border:1px solid rgba(192,132,252,.23);
-    border-radius:13px;outline:none;background:rgba(10,6,19,.72);
-    color:white;font-family:inherit;font-size:14px;transition:.25s
-}
-input::placeholder{color:#766986}
-input:focus{border-color:var(--purple-light);box-shadow:0 0 0 3px rgba(168,85,247,.12)}
-button{
-    width:100%;border:0;border-radius:13px;padding:16px;margin-top:17px;
-    background:linear-gradient(110deg,#9333ea,#a855f7,#7e22ce);
-    color:white;font-family:inherit;font-weight:800;font-size:14px;
-    letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 25px rgba(147,51,234,.22);
-    transition:transform .2s,box-shadow .2s
-}
+input{width:100%;padding:16px 15px;border:1px solid rgba(192,132,252,.23);border-radius:13px;outline:none;background:rgba(10,6,19,.72);color:white;font-family:inherit;font-size:16px;transition:.25s}
+input::placeholder{color:#766986}input:focus{border-color:var(--light);box-shadow:0 0 0 3px rgba(168,85,247,.12)}
+button{width:100%;border:0;border-radius:13px;padding:16px;margin-top:17px;background:linear-gradient(110deg,#9333ea,#a855f7,#7e22ce);color:white;font-family:inherit;font-weight:800;font-size:14px;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 25px rgba(147,51,234,.22);transition:.2s}
 button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(168,85,247,.35)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .status,.timer-area,.key-box{display:none}
 .status.show,.timer-area.show,.key-box.show{display:block;animation:appear .4s ease}
-.status{
-    text-align:center;margin-top:22px;padding:18px 12px;border-radius:15px;
-    border:1px solid var(--border);background:rgba(10,6,19,.5)
-}
-.status-title{font-size:13px;font-weight:700;margin-bottom:8px}
-.status-message{font-size:12px;line-height:1.6;color:var(--muted)}
+.status{text-align:center;margin-top:22px;padding:18px 12px;border-radius:15px;border:1px solid var(--border);background:rgba(10,6,19,.5)}
+.status-title{font-size:13px;font-weight:700;margin-bottom:8px}.status-message{font-size:12px;line-height:1.6;color:var(--muted)}
 .timer-area{margin-top:22px;text-align:center}
 .timer-ring{width:105px;height:105px;margin:0 auto 13px;position:relative}
 .timer-ring svg{width:105px;height:105px;transform:rotate(-90deg)}
@@ -91,35 +43,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .key-value{font-size:17px;font-weight:800;letter-spacing:1px;word-break:break-all;text-align:center;padding:10px 0}
 .copy-button{margin-top:10px;padding:12px;background:rgba(34,197,94,.13);border:1px solid rgba(74,222,128,.25);color:#86efac;box-shadow:none}
 .expiry{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
-.footer{text-align:center;margin-top:23px;font-size:11px;color:#756884;line-height:1.8}
-.footer span{color:#c084fc}
+.footer{text-align:center;margin-top:23px;font-size:11px;color:#756884;line-height:1.8}.footer span{color:#c084fc}
 @media(max-width:380px){.card{padding:30px 20px 24px}.heading{font-size:24px}}
 </style>
 </head>
-
 <body>
-<div class="background-glow glow-one"></div>
-<div class="background-glow glow-two"></div>
-
-<main class="container">
-<section class="card" id="mainCard">
-
-<img class="brand-logo"
-src="https://i.ibb.co/Q3mSMGDk/file-00000000bdd88211a65cc06fc2e01c40.png"
-alt="NormalFF Logo">
-
+<div class="background-glow glow-one"></div><div class="background-glow glow-two"></div><main class="container">
+<section class="card">
+<img class="brand-logo" src="https://i.ibb.co/Q3mSMGDk/file-00000000bdd88211a65cc06fc2e01c40.png" alt="NormalFF Logo">
 <h1 class="heading">NormalFF Access Key</h1>
-
-<p class="subtitle">Enter your activation code below to generate your access key.</p>
-
-<form id="keyForm">
+<p class="subtitle" id="subtitle">Complete LootLabs verification to generate your access key.</p><form id="keyForm">
 <label class="label" for="activationCode">ACTIVATION CODE</label>
-<input type="text" id="activationCode"
-placeholder="Enter your activation code" autocomplete="off" required>
-<button type="submit" id="generateButton">Generate Access Key</button>
-</form>
-
-<div class="timer-area" id="timerArea">
+<input type="text" id="activationCode" placeholder="Enter your activation code" autocomplete="off" required>
+<button type="submit" id="mainButton">Continue with LootLabs</button>
+</form><div class="timer-area" id="timerArea">
 <div class="timer-ring">
 <svg viewBox="0 0 100 100">
 <circle class="timer-track" cx="50" cy="50" r="45"></circle>
@@ -127,229 +64,184 @@ placeholder="Enter your activation code" autocomplete="off" required>
 </svg>
 <div class="timer-number" id="timerNumber">20</div>
 </div>
-<p class="timer-caption">Please wait while your request is being processed.</p>
-</div>
-
-<div class="status" id="statusBox">
+<p class="timer-caption">Please wait while your request is processed.</p>
+</div><div class="status" id="statusBox">
 <div class="status-title" id="statusTitle"></div>
 <p class="status-message" id="statusMessage"></p>
-</div>
-
-<div class="key-box" id="keyBox">
+</div><div class="key-box" id="keyBox">
 <div class="key-label">YOUR ACCESS KEY</div>
 <div class="key-value" id="keyValue"></div>
 <button type="button" class="copy-button" id="copyButton">Copy Access Key</button>
 <p class="expiry" id="expiryText"></p>
 </div>
-
 </section>
-
-<footer class="footer">
-Powered by <span>NormalFF</span><br>
-Secure Access Key System
-</footer>
-</main>
-
-<script>
+<footer class="footer">Powered by <span>NormalFF</span><br>Secure Access Key System</footer>
+</main><script>
 "use strict";
 
-/* SUPABASE CONFIGURATION */
-const SUPABASE_URL = "https://smyefojyhlbvarsjqdqx.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
-const ENDPOINT = `${SUPABASE_URL}/functions/v1/bright-responder`;
-const ACTIVATION_CODE = "NFF-00051";
+const SUPABASE_URL="https://smyefojyhlbvarsjqdqx.supabase.co";
+const PUBLISHABLE_KEY="sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
+const START_ENDPOINT=SUPABASE_URL+"/functions/v1/lootlabs-start";
+const KEY_ENDPOINT=SUPABASE_URL+"/functions/v1/bright-responder";
+const ACTIVATION_CODE="NFF-00051";
 
-/* ELEMENTS */
-const form = document.getElementById("keyForm");
-const activationInput = document.getElementById("activationCode");
-const generateButton = document.getElementById("generateButton");
-const timerArea = document.getElementById("timerArea");
-const timerNumber = document.getElementById("timerNumber");
-const timerProgress = document.getElementById("timerProgress");
-const statusBox = document.getElementById("statusBox");
-const statusTitle = document.getElementById("statusTitle");
-const statusMessage = document.getElementById("statusMessage");
-const keyBox = document.getElementById("keyBox");
-const keyValue = document.getElementById("keyValue");
-const expiryText = document.getElementById("expiryText");
-const copyButton = document.getElementById("copyButton");
+const form=document.getElementById("keyForm");
+const input=document.getElementById("activationCode");
+const button=document.getElementById("mainButton");
+const timerArea=document.getElementById("timerArea");
+const timerNumber=document.getElementById("timerNumber");
+const timerProgress=document.getElementById("timerProgress");
+const statusBox=document.getElementById("statusBox");
+const statusTitle=document.getElementById("statusTitle");
+const statusMessage=document.getElementById("statusMessage");
+const keyBox=document.getElementById("keyBox");
+const keyValue=document.getElementById("keyValue");
+const expiryText=document.getElementById("expiryText");
+const copyButton=document.getElementById("copyButton");
+const subtitle=document.getElementById("subtitle");
 
-/* LOOTLABS CLAIM */
-const params = new URLSearchParams(window.location.search);
-const clickId = params.get("click_id") || "";
+const params=new URLSearchParams(location.search);
+const clickId=params.get("click_id")||"";
 
-/* DEVICE ID */
-function deviceId() {
-    let id = localStorage.getItem("normalff_device_id_v1");
-
-    if (!id) {
-        id = "nff-" + crypto.randomUUID();
-        localStorage.setItem("normalff_device_id_v1", id);
-    }
-
-    return id;
+function showStatus(title,message){
+ statusTitle.textContent=title;
+ statusMessage.textContent=message;
+ statusBox.classList.add("show");
 }
 
-/* STATUS */
-function showStatus(title, message) {
-    statusTitle.textContent = title;
-    statusMessage.textContent = message;
-    statusBox.classList.add("show");
+function deviceId(){
+ let id=localStorage.getItem("normalff_device_id_v1");
+ if(!id){
+  id="nff-"+crypto.randomUUID();
+  localStorage.setItem("normalff_device_id_v1",id);
+ }
+ return id;
 }
 
-/* PAGE ACCESS CHECK */
-if (!clickId || !/^[a-fA-F0-9-]{16,150}$/.test(clickId)) {
-    form.style.display = "none";
-    showStatus(
-        "Shortener verification required",
-        "Please open NormalFF through the LootLabs link to continue."
-    );
+async function post(endpoint,payload){
+ const res=await fetch(endpoint,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":PUBLISHABLE_KEY,
+   "Authorization":"Bearer "+PUBLISHABLE_KEY
+  },
+  body:JSON.stringify(payload)
+ });
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.error||"Server request failed.");
+ return data;
 }
 
-/* RESET AFTER KEY COPY */
-function clearPageAfterCopy() {
-    keyValue.textContent = "";
-    expiryText.textContent = "";
-    activationInput.value = "";
-    form.style.display = "none";
-    keyBox.classList.remove("show");
-    timerArea.classList.remove("show");
-
-    showStatus(
-        "Access key copied!",
-        "This claim has been used. Complete LootLabs again to generate another key."
-    );
-
-    history.replaceState({}, document.title, window.location.pathname);
+/* RETURNED FROM LOOTLABS */
+if(clickId){
+ if(!/^[a-fA-F0-9-]{16,200}$/.test(clickId)){
+  form.style.display="none";
+  showStatus("Invalid session","Please start a new LootLabs verification.");
+ }else{
+  button.textContent="Generate Access Key";
+  subtitle.textContent="LootLabs session detected. Enter your activation code to continue.";
+  showStatus("Verification session detected","Enter your activation code to generate your key.");
+ }
 }
 
-/* GENERATE ACCESS KEY */
-async function generateKey() {
-    try {
-        showStatus("Connecting...", "Contacting the access key server.");
+/* START LOOTLABS OR GENERATE KEY */
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(button.disabled)return;
 
-        const serverResponse = await fetch(ENDPOINT, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "apikey": SUPABASE_PUBLISHABLE_KEY,
-                "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-            },
-            body: JSON.stringify({
-                action: "generate-key",
-                activation_code: activationInput.value.trim(),
-                device_id: deviceId(),
-                click_id: clickId
-            })
-        });
+ if(!clickId){
+  button.disabled=true;
+  button.textContent="Connecting to LootLabs...";
+  try{
+   const data=await post(START_ENDPOINT,{});
+   if(!data.success||!data.lootlabs_url)throw new Error(data.error||"Could not start verification.");
+   location.assign(data.lootlabs_url);
+  }catch(error){
+   showStatus("Unable to start verification",error.message);
+   button.disabled=false;
+   button.textContent="Continue with LootLabs";
+  }
+  return;
+ }
 
-        const data = await serverResponse.json();
+ if(input.value.trim()!==ACTIVATION_CODE){
+  showStatus("Invalid activation code","Please check your activation code.");
+  return;
+ }
 
-        if (!serverResponse.ok || data.ok !== true) {
-            throw new Error(data.error || "Unable to generate access key.");
-        }
-
-        if (!data.key) {
-            throw new Error("The server did not return an access key.");
-        }
-
-        keyValue.textContent = data.key;
-        keyBox.classList.add("show");
-
-        if (data.expires_at) {
-            expiryText.textContent =
-                "Expires: " + new Date(data.expires_at).toLocaleString();
-        }
-
-        showStatus(
-            "Access key generated successfully!",
-            "Your NormalFF access key is ready. Copy it below."
-        );
-
-        // Prevent another generation from this page.
-        generateButton.disabled = true;
-        activationInput.disabled = true;
-        form.dataset.completed = "true";
-
-    } catch (error) {
-        showStatus(
-            "Generation failed",
-            error.message || "Something went wrong. Please try again."
-        );
-
-        generateButton.disabled = false;
-        activationInput.disabled = false;
-        generateButton.textContent = "Generate Access Key";
-    }
-}
-
-/* COUNTDOWN */
-function startCountdown() {
-    let seconds = 20;
-    const circumference = 283;
-
-    timerArea.classList.add("show");
-    statusBox.classList.remove("show");
-    keyBox.classList.remove("show");
-
-    timerNumber.textContent = seconds;
-    timerProgress.style.strokeDashoffset = "0";
-
-    generateButton.disabled = true;
-    activationInput.disabled = true;
-    generateButton.textContent = "Processing...";
-
-    const timer = setInterval(() => {
-        seconds--;
-        timerNumber.textContent = seconds;
-
-        timerProgress.style.strokeDashoffset =
-            circumference * (1 - seconds / 20);
-
-        if (seconds <= 0) {
-            clearInterval(timer);
-            timerArea.classList.remove("show");
-            generateKey();
-        }
-    }, 1000);
-}
-
-/* FORM */
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!clickId) {
-        showStatus("Verification required", "Open the website through LootLabs.");
-        return;
-    }
-
-    if (form.dataset.completed === "true") return;
-
-    if (activationInput.value.trim() !== ACTIVATION_CODE) {
-        showStatus("Invalid activation code", "Please check your activation code.");
-        return;
-    }
-
-    startCountdown();
+ button.disabled=true;
+ input.disabled=true;
+ showStatus("Processing","Generating your access key securely.");
+ startCountdown();
 });
 
-/* COPY */
-copyButton.addEventListener("click", async () => {
-    const key = keyValue.textContent;
-    if (!key) return;
+function startCountdown(){
+ let seconds=20;
+ timerArea.classList.add("show");
+ statusBox.classList.remove("show");
+ timerNumber.textContent=seconds;
+ timerProgress.style.strokeDashoffset="0";
 
-    try {
-        await navigator.clipboard.writeText(key);
-        copyButton.textContent = "Copied Successfully!";
+ const timer=setInterval(()=>{
+  seconds--;
+  timerNumber.textContent=seconds;
+  timerProgress.style.strokeDashoffset=283*(1-seconds/20);
+  if(seconds<=0){
+   clearInterval(timer);
+   timerArea.classList.remove("show");
+   generateKey();
+  }
+ },1000);
+}
 
-        setTimeout(clearPageAfterCopy, 1000);
-    } catch {
-        showStatus(
-            "Copy unavailable",
-            "Please select and copy the access key manually."
-        );
-    }
+async function generateKey(){
+ try{
+  const data=await post(KEY_ENDPOINT,{
+   action:"generate-key",
+   activation_code:input.value.trim(),
+   device_id:deviceId(),
+   click_id:clickId
+  });
+
+  if(data.ok!==true||!data.key)throw new Error(data.error||"Key generation failed.");
+
+  keyValue.textContent=data.key;
+  keyBox.classList.add("show");
+  expiryText.textContent=data.expires_at?"Expires: "+new Date(data.expires_at).toLocaleString():"";
+  showStatus("Access key generated!","Your one-time LootLabs claim has been used successfully.");
+  button.textContent="Key Generated";
+ }catch(error){
+  showStatus("Generation failed",error.message);
+  button.disabled=false;
+  input.disabled=false;
+  button.textContent="Generate Access Key";
+ }
+}
+
+/* COPY AND RESET */
+copyButton.addEventListener("click",async()=>{
+ const key=keyValue.textContent;
+ if(!key)return;
+ try{
+  await navigator.clipboard.writeText(key);
+  copyButton.textContent="Copied Successfully!";
+  setTimeout(()=>{
+   keyValue.textContent="";
+   expiryText.textContent="";
+   input.value="";
+   input.disabled=false;
+   button.disabled=false;
+   button.textContent="Continue with LootLabs";
+   form.style.display="block";
+   keyBox.classList.remove("show");
+   timerArea.classList.remove("show");
+   history.replaceState({},document.title,location.pathname);
+   location.reload();
+  },900);
+ }catch{
+  showStatus("Copy unavailable","Please select and copy the access key manually.");
+ }
 });
-</script>
-</body>
+</script></body>
 </html>
