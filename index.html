@@ -1,79 +1,168 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b14">
-  <title>NormalFF — Access Key</title>
-  <style>
-    *{box-sizing:border-box}
-    body{
-      margin:0;min-height:100vh;padding:24px;
-      display:flex;align-items:center;justify-content:center;
-      background:radial-gradient(circle at top,#172344 0,#090b14 55%);
-      color:#f5f7ff;font-family:Arial,Helvetica,sans-serif
-    }
-    .card{
-      width:100%;max-width:440px;padding:30px;
-      background:#111827;border:1px solid #293653;
-      border-radius:22px;box-shadow:0 20px 70px #0008
-    }
-    .logo{
-      width:66px;height:66px;border-radius:18px;
-      display:grid;place-items:center;margin:0 auto 18px;
-      background:#243b68;font-size:27px;font-weight:800
-    }
-    h1{text-align:center;margin:0 0 8px;font-size:27px}
-    .sub{text-align:center;color:#9eabc4;margin:0 0 26px;line-height:1.5}
-    button{
-      width:100%;padding:15px;border:0;border-radius:12px;
-      background:linear-gradient(100deg,#477cff,#7857f5);
-      color:white;font-size:16px;font-weight:700;cursor:pointer
-    }
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .status{
-      margin-top:18px;padding:13px;border-radius:10px;
-      background:#0b1220;color:#cbd5e1;line-height:1.5;
-      overflow-wrap:anywhere;min-height:48px
-    }
-    .keybox{
-      display:none;margin-top:18px;padding:16px;
-      border:1px solid #315b48;background:#10251d;border-radius:12px
-    }
-    .key{
-      font-size:19px;font-weight:800;letter-spacing:1px;
-      text-align:center;overflow-wrap:anywhere;margin:12px 0
-    }
-    .copy{
-      background:#1d8b5c;margin-top:8px
-    }
-    .small{text-align:center;color:#8290aa;font-size:12px;margin-top:22px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>NormalFF - Access Key</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#172344,#090b14 65%);
+  color:#f5f7ff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.card{
+  width:100%;
+  max-width:440px;
+  padding:30px;
+  background:#111827;
+  border:1px solid #293653;
+  border-radius:22px;
+  box-shadow:0 20px 70px #0008;
+}
+
+.logo{
+  width:66px;
+  height:66px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  background:#243b68;
+  font-size:25px;
+  font-weight:800;
+}
+
+h1{
+  text-align:center;
+  margin:0 0 8px;
+  font-size:27px;
+}
+
+.sub{
+  text-align:center;
+  color:#9eabc4;
+  margin:0 0 25px;
+  line-height:1.5;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(100deg,#477cff,#7857f5);
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.status{
+  margin-top:18px;
+  padding:13px;
+  border-radius:10px;
+  background:#0b1220;
+  color:#cbd5e1;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  min-height:48px;
+}
+
+.keybox{
+  display:none;
+  margin-top:18px;
+  padding:16px;
+  border:1px solid #315b48;
+  background:#10251d;
+  border-radius:12px;
+}
+
+.key{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  margin:12px 0;
+}
+
+.copy{
+  background:#1d8b5c;
+  margin-top:8px;
+}
+
+.small{
+  text-align:center;
+  color:#8290aa;
+  font-size:12px;
+  margin-top:22px;
+}
+</style>
 </head>
+
 <body>
-  <main class="card">
-    <div class="logo">NFF</div>
-    <h1>NormalFF Access Key</h1>
-    <p class="sub">Complete the verification to generate your access key.</p><button id="generateBtn">Generate Access Key</button>
 
-<div class="status" id="status" role="status" aria-live="polite">
-  Ready. Press the button to begin verification.
-</div>
+<main class="card">
 
-<div class="keybox" id="keyBox">
-  <div style="text-align:center;color:#8fe0b5;font-weight:700">
-    Your access key is ready
+  <div class="logo">NFF</div>
+
+  <h1>NormalFF Access Key</h1>
+
+  <p class="sub">
+    Complete verification to generate your access key.
+  </p>
+
+  <button id="generateBtn">
+    Generate Access Key
+  </button>
+
+  <div class="status" id="status" role="status" aria-live="polite">
+    Ready. Press the button to continue.
   </div>
-  <div class="key" id="keyText"></div>
-  <button class="copy" id="copyBtn">Copy Key</button>
-</div>
 
-<div class="small">NormalFF • Secure Key Verification</div>
+  <div class="keybox" id="keyBox">
 
-  </main><script>
+    <div style="text-align:center;color:#8fe0b5;font-weight:700">
+      Your access key is ready!
+    </div>
+
+    <div class="key" id="keyText"></div>
+
+    <button class="copy" id="copyBtn">
+      Copy Key
+    </button>
+
+  </div>
+
+  <div class="small">
+    NormalFF • Secure Key Verification
+  </div>
+
+</main>
+
+<script>
 (() => {
   "use strict";
 
-  const SUPABASE_URL = "https://smyefojyhlbvarsjqdqx.supabase.co";
+  const SUPABASE_URL =
+    "https://smyefojyhlbvarsjqdqx.supabase.co";
+
   const SUPABASE_PUBLIC_KEY =
     "sb_publishable_b1VPJkVYMpEwn2QUn6ozhA_NUYVO9vP";
 
@@ -94,25 +183,28 @@
   const keyText = document.getElementById("keyText");
   const copyBtn = document.getElementById("copyBtn");
 
+  let busy = false;
+
   function setStatus(message) {
     statusBox.textContent = message;
   }
 
-  function setBusy(busy, label) {
-    button.disabled = busy;
-    button.textContent = label || (busy ? "Please wait..." : "Generate Access Key");
+  function setBusy(value, label) {
+    busy = value;
+    button.disabled = value;
+    button.textContent = label ||
+      (value ? "Please wait..." : "Generate Access Key");
   }
 
   function getDeviceId() {
     let id = localStorage.getItem(DEVICE_STORAGE_KEY);
 
     if (!id) {
-      if (crypto.randomUUID) {
-        id = crypto.randomUUID();
-      } else {
-        id = "nff-" + Date.now() + "-" +
+      id = crypto.randomUUID
+        ? crypto.randomUUID()
+        : "nff-" + Date.now() + "-" +
           Math.random().toString(36).slice(2);
-      }
+
       localStorage.setItem(DEVICE_STORAGE_KEY, id);
     }
 
@@ -132,37 +224,58 @@
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || "Request failed (" + response.status + ")");
+      throw new Error(
+        data.error ||
+        data.message ||
+        "Request failed (" + response.status + ")"
+      );
     }
 
     return data;
   }
 
+  // Start a new LootLabs verification session.
   async function startVerification() {
+    if (busy) return;
+
     setBusy(true, "Starting verification...");
     keyBox.style.display = "none";
-    setStatus("Creating your verification session...");
+    setStatus("Creating a new verification session...");
 
     try {
       const result = await apiPost(START_ENDPOINT, {});
 
       if (!result.success || !result.lootlabs_url || !result.click_id) {
-        throw new Error(result.error || "Could not start verification.");
+        throw new Error(
+          result.error || "Verification session could not be created."
+        );
       }
 
+      // Save click ID BEFORE leaving this page.
       localStorage.setItem(CLICK_STORAGE_KEY, result.click_id);
-      setStatus("Opening verification. Complete the LootLabs task, then return to this page.");
 
-      window.location.href = result.lootlabs_url;
+      setStatus("Opening LootLabs. Complete the task and return here.");
+
+      window.location.assign(result.lootlabs_url);
+
     } catch (error) {
       setStatus("Error: " + error.message);
       setBusy(false);
     }
   }
 
+  // Generate a key using the existing saved claim.
   async function generateKey(clickId) {
-    setBusy(true, "Generating key...");
-    setStatus("Verification completed. Checking your claim...");
+    if (busy) return;
+
+    if (!clickId) {
+      setStatus("No verification session found. Start verification first.");
+      setBusy(false);
+      return;
+    }
+
+    setBusy(true, "Checking verification...");
+    setStatus("Checking your LootLabs completion...");
 
     try {
       const result = await apiPost(KEY_ENDPOINT, {
@@ -173,48 +286,84 @@
       });
 
       if (!result.success || !result.key) {
-        throw new Error(result.error || "Key generation failed.");
+        throw new Error(
+          result.error || "Key generation failed."
+        );
       }
 
+      // Remove the claim only after successful key generation.
       localStorage.removeItem(CLICK_STORAGE_KEY);
+
       keyText.textContent = result.key;
       keyBox.style.display = "block";
 
       setStatus("Success! Your access key has been generated.");
-      setBusy(false);
+
+      setBusy(false, "Generate Another Key");
+
     } catch (error) {
+      // Keep the saved ID so retry does NOT reopen LootLabs.
       setStatus("Verification unsuccessful: " + error.message);
-      setBusy(false);
+      setBusy(false, "Retry Key Generation");
     }
   }
 
-  button.addEventListener("click", startVerification);
+  // Button decides what to do based on the saved session.
+  button.addEventListener("click", () => {
+    if (busy) return;
 
+    const savedClickId =
+      localStorage.getItem(CLICK_STORAGE_KEY);
+
+    if (savedClickId) {
+      generateKey(savedClickId);
+    } else {
+      startVerification();
+    }
+  });
+
+  // Copy generated key.
   copyBtn.addEventListener("click", async () => {
     const key = keyText.textContent;
 
     try {
       await navigator.clipboard.writeText(key);
       copyBtn.textContent = "Copied!";
-      setTimeout(() => copyBtn.textContent = "Copy Key", 1800);
+
+      setTimeout(() => {
+        copyBtn.textContent = "Copy Key";
+      }, 1800);
+
     } catch {
       setStatus("Please select and copy the key manually.");
     }
   });
 
-  // On return, use the saved click_id from the verification session.
+  // Handle return from an external verification redirect.
   const params = new URLSearchParams(window.location.search);
   const returnedClickId = params.get("click_id");
-  const savedClickId = localStorage.getItem(CLICK_STORAGE_KEY);
-  const clickId = returnedClickId || savedClickId;
 
-  if (clickId) {
-    if (returnedClickId) {
-      localStorage.setItem(CLICK_STORAGE_KEY, returnedClickId);
-      history.replaceState({}, document.title, window.location.pathname);
-    }
-    generateKey(clickId);
+  if (returnedClickId) {
+    localStorage.setItem(CLICK_STORAGE_KEY, returnedClickId);
+
+    // Remove query parameter without reloading the page.
+    history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
   }
+
+  // If a session is saved, attempt key generation.
+  const savedClickId =
+    localStorage.getItem(CLICK_STORAGE_KEY);
+
+  if (savedClickId) {
+    generateKey(savedClickId);
+  }
+
 })();
-</script></body>
+</script>
+
+</body>
 </html>
