@@ -1,9 +1,12 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0614">
-<title>NormalFF Access Key</title><style>
+<title>NormalFF Access Key</title>
+
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  min-height:100vh;
@@ -70,21 +73,40 @@ button{
  line-height:1.6;
  font-size:14px;
 }
-</style></head><body>
-<div class="container"><h1>NormalFF Access Key</h1><p id="status">Checking website access...</p><div class="box" id="loadingBox">
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>NormalFF Access Key</h1>
+
+<p id="status">Connecting to secure verification...</p>
+
+<div class="box" id="loadingBox">
 <p id="message">Please wait...</p>
-</div><div class="box hidden" id="keyBox">
+</div>
+
+<div class="box hidden" id="keyBox">
 <p>Your Access Key</p>
 <div class="key" id="keyText"></div>
 <button id="copyBtn">Copy Key</button>
-</div><div class="box hidden" id="errorBox">
+</div>
+
+<div class="box hidden" id="errorBox">
 <strong>Verification unsuccessful</strong>
 <p id="errorText" style="margin-top:12px"></p>
 <button id="retryBtn">Check Again</button>
-</div><div class="footer">
+</div>
+
+<div class="footer">
 Powered by <span style="color:#c77aff">NormalFF</span><br>
 Secure Access Key System
-</div></div><script>
+</div>
+
+</div>
+
+<script>
 "use strict";
 
 const SUPABASE_URL =
@@ -98,6 +120,7 @@ SUPABASE_URL + "/functions/v1/bright-responder";
 
 const ACTIVATION_CODE = "NFF-00051";
 const DEVICE_KEY = "normalff_device_id";
+const SESSION_KEY = "normalff_pending_click_id";
 
 const statusEl = document.getElementById("status");
 const messageEl = document.getElementById("message");
@@ -105,21 +128,7 @@ const loadingBox = document.getElementById("loadingBox");
 const keyBox = document.getElementById("keyBox");
 const errorBox = document.getElementById("errorBox");
 
-function showError(message){
- loadingBox.classList.add("hidden");
- keyBox.classList.add("hidden");
- errorBox.classList.remove("hidden");
- statusEl.textContent = "Access unavailable";
- document.getElementById("errorText").textContent = message;
-}
-
-function showLoading(message){
- errorBox.classList.add("hidden");
- keyBox.classList.add("hidden");
- loadingBox.classList.remove("hidden");
- statusEl.textContent = "NormalFF Secure Access";
- messageEl.textContent = message;
-}
+let currentClickId = "";
 
 function getDeviceId(){
  let id = localStorage.getItem(DEVICE_KEY);
@@ -132,30 +141,22 @@ function getDeviceId(){
  return id;
 }
 
-/*
-  Website entry check.
-  Replace/add the domain below if LootLabs uses another
-  referrer domain when opening your destination website.
-*/
-function cameFromShortener(){
- const allowedDomains = [
-  "loot-link.com",
-  "lootlabs.com"
- ];
+function showLoading(message){
+ loadingBox.classList.remove("hidden");
+ keyBox.classList.add("hidden");
+ errorBox.classList.add("hidden");
 
- try{
-  const referrer = document.referrer;
+ statusEl.textContent = "Secure verification";
+ messageEl.textContent = message;
+}
 
-  if(!referrer) return false;
+function showError(message){
+ loadingBox.classList.add("hidden");
+ keyBox.classList.add("hidden");
+ errorBox.classList.remove("hidden");
 
-  const hostname = new URL(referrer).hostname.toLowerCase();
-
-  return allowedDomains.some(domain =>
-   hostname === domain || hostname.endsWith("." + domain)
-  );
- }catch{
-  return false;
- }
+ statusEl.textContent = "Verification unsuccessful";
+ document.getElementById("errorText").textContent = message;
 }
 
 async function apiRequest(body){
@@ -187,27 +188,26 @@ async function apiRequest(body){
 }
 
 async function generateKey(){
- showLoading("Generating your access key...");
+ if(!currentClickId){
+  showError("LootDest claim ID is missing. Please open the official shortener link.");
+  return;
+ }
+
+ showLoading("Checking your LootDest completion...");
 
  try{
-  const params = new URLSearchParams(location.search);
-  const clickId = params.get("click_id");
-
-  const requestBody = {
+  const data = await apiRequest({
    action:"generate-key",
    activation_code:ACTIVATION_CODE,
-   device_id:getDeviceId()
-  };
-
-  if(clickId){
-   requestBody.click_id = clickId;
-  }
-
-  const data = await apiRequest(requestBody);
+   device_id:getDeviceId(),
+   click_id:currentClickId
+  });
 
   if(data.ok !== true || !data.key){
-   throw new Error(data.error || "Key generation failed");
+   throw new Error(data.error || "Verification failed");
   }
+
+  localStorage.removeItem(SESSION_KEY);
 
   loadingBox.classList.add("hidden");
   errorBox.classList.add("hidden");
@@ -215,6 +215,9 @@ async function generateKey(){
 
   document.getElementById("keyText").textContent = data.key;
   statusEl.textContent = "Your access key is ready!";
+
+  // Remove claim ID from visible address after successful generation.
+  history.replaceState({},document.title,location.pathname);
 
  }catch(error){
   showError(error.message || "Unable to generate your key.");
@@ -236,12 +239,20 @@ document.getElementById("retryBtn").addEventListener("click",()=>{
  generateKey();
 });
 
-/* No shortener redirect is performed here. */
 function init(){
- if(!cameFromShortener()){
-  showError(
-   "Please open NormalFF Access Key using the official LootLabs shortener link."
-  );
+ const params = new URLSearchParams(location.search);
+
+ const urlClickId = params.get("click_id");
+
+ if(urlClickId){
+  currentClickId = urlClickId;
+  localStorage.setItem(SESSION_KEY,urlClickId);
+ }else{
+  currentClickId = localStorage.getItem(SESSION_KEY) || "";
+ }
+
+ if(!currentClickId || currentClickId.length > 200){
+  showError("LootDest claim ID is missing. Open the website through the official shortener link.");
   return;
  }
 
@@ -249,5 +260,6 @@ function init(){
 }
 
 init();
-</script></body>
+</script>
+</body>
 </html>
