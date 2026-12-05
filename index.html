@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0614">
 <title>NormalFF Access Key</title>
 
@@ -13,21 +13,20 @@ body{
  background:radial-gradient(circle at 50% 30%,#241039,#0b0614 65%);
  color:#f8f2ff;
  font-family:Arial,sans-serif;
- display:flex;align-items:center;justify-content:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  padding:20px;
 }
 .container{
- width:100%;max-width:590px;
+ width:100%;
+ max-width:590px;
  padding:45px 30px;
  border:1px solid #563078;
  border-radius:35px;
  background:rgba(27,16,41,.88);
  box-shadow:0 15px 60px #0008;
  text-align:center;
-}
-.logo{
- width:190px;height:190px;object-fit:contain;
- margin-bottom:20px;
 }
 h1{
  font-size:clamp(27px,6vw,42px);
@@ -37,42 +36,48 @@ h1{
  color:transparent;
 }
 #status{
- color:#c6b5d7;font-size:17px;
- line-height:1.6;margin:20px 0;
+ color:#c6b5d7;
+ font-size:17px;
+ line-height:1.6;
+ margin:20px 0;
 }
 .box{
- background:#100a1b;border:1px solid #43265c;
- border-radius:25px;padding:25px 15px;
+ background:#100a1b;
+ border:1px solid #43265c;
+ border-radius:25px;
+ padding:25px 15px;
  margin-top:25px;
 }
 button{
- border:0;border-radius:13px;
+ border:0;
+ border-radius:13px;
  padding:15px 25px;
  background:linear-gradient(90deg,#a020f0,#6c20cf);
- color:white;font-size:16px;font-weight:bold;
- cursor:pointer;margin:10px 5px;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:10px 5px;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
 .key{
- font-size:19px;font-weight:bold;
- color:#d99cff;overflow-wrap:anywhere;
+ font-size:19px;
+ font-weight:bold;
+ color:#d99cff;
+ overflow-wrap:anywhere;
  margin:18px 0;
 }
 .hidden{display:none}
 .footer{
- color:#81718f;margin-top:45px;
- line-height:1.6;font-size:14px;
+ color:#81718f;
+ margin-top:45px;
+ line-height:1.6;
+ font-size:14px;
 }
 </style>
 </head>
 
 <body>
 <div class="container">
-
-<img class="logo"
-src="logo.png"
-alt="NormalFF Logo"
-onerror="this.style.display='none'">
 
 <h1>NormalFF Access Key</h1>
 
@@ -85,13 +90,14 @@ onerror="this.style.display='none'">
 <div class="box hidden" id="keyBox">
 <p>Your Access Key</p>
 <div class="key" id="keyText"></div>
-<button id="copyBtn" type="button">Copy Key</button>
+<button id="copyBtn">Copy Key</button>
 </div>
 
 <div class="box hidden" id="errorBox">
-<strong>Connection failed</strong>
+<strong>Verification unsuccessful</strong>
 <p id="errorText" style="margin-top:12px"></p>
-<button onclick="location.reload()">Retry</button>
+<button id="retryBtn">Check Again</button>
+<button id="newSessionBtn">Start New Verification</button>
 </div>
 
 <div class="footer">
@@ -104,7 +110,6 @@ Secure Access Key System
 <script>
 "use strict";
 
-/* SUPABASE CONFIGURATION */
 const SUPABASE_URL =
 "https://smyefojyhlbvarsjqdqx.supabase.co";
 
@@ -119,26 +124,26 @@ SUPABASE_URL + "/functions/v1/bright-responder";
 
 const ACTIVATION_CODE = "NFF-00051";
 
-/* ELEMENTS */
+const SESSION_KEY = "normalff_pending_click_id";
+const DEVICE_KEY = "normalff_device_id";
+
 const statusEl = document.getElementById("status");
 const messageEl = document.getElementById("message");
 const loadingBox = document.getElementById("loadingBox");
 const keyBox = document.getElementById("keyBox");
 const errorBox = document.getElementById("errorBox");
 
-/* DEVICE ID */
 function getDeviceId(){
- let id = localStorage.getItem("normalff_device_id");
+ let id = localStorage.getItem(DEVICE_KEY);
 
  if(!id){
   id = crypto.randomUUID();
-  localStorage.setItem("normalff_device_id",id);
+  localStorage.setItem(DEVICE_KEY,id);
  }
 
  return id;
 }
 
-/* SHOW ERROR */
 function showError(message){
  loadingBox.classList.add("hidden");
  keyBox.classList.add("hidden");
@@ -148,7 +153,15 @@ function showError(message){
  document.getElementById("errorText").textContent = message;
 }
 
-/* API REQUEST */
+function showLoading(message){
+ errorBox.classList.add("hidden");
+ keyBox.classList.add("hidden");
+ loadingBox.classList.remove("hidden");
+
+ statusEl.textContent = "Secure verification";
+ messageEl.textContent = message;
+}
+
 async function apiRequest(url,body){
  const response = await fetch(url,{
   method:"POST",
@@ -166,45 +179,46 @@ async function apiRequest(url,body){
  try{
   data = JSON.parse(text);
  }catch{
-  throw new Error("Invalid server response ("+response.status+")");
+  throw new Error("Invalid server response: "+response.status);
  }
 
  if(!response.ok){
-  throw new Error(data.error || data.message || "Server error: "+response.status);
+  throw new Error(data.error || "Server error: "+response.status);
  }
 
  return data;
 }
 
-/* START LOOTLABS */
-async function startLootLabs(){
- statusEl.textContent = "Opening secure verification...";
- messageEl.textContent = "Redirecting to verification...";
+async function startVerification(){
+ showLoading("Creating your verification session...");
 
  try{
   const data = await apiRequest(START_ENDPOINT,{});
 
-  if(!data.success || !data.lootlabs_url){
-   throw new Error(data.error || "Could not create verification session");
+  if(!data.success || !data.click_id || !data.lootlabs_url){
+   throw new Error(data.error || "Could not start verification");
   }
+
+  // Save the session BEFORE redirecting.
+  localStorage.setItem(SESSION_KEY,data.click_id);
 
   const target = new URL(data.lootlabs_url);
 
   if(target.protocol !== "https:"){
-   throw new Error("Invalid verification URL");
+   throw new Error("Invalid shortener URL");
   }
 
   location.replace(target.toString());
 
  }catch(error){
-  showError(error.message || "Failed to connect to server");
+  showError(error.message || "Connection failed");
  }
 }
 
-/* GENERATE KEY */
+let attempts = 0;
+
 async function generateKey(clickId){
- statusEl.textContent = "Checking your verification...";
- messageEl.textContent = "Generating your access key...";
+ showLoading("Checking your completed verification...");
 
  try{
   const data = await apiRequest(KEY_ENDPOINT,{
@@ -215,8 +229,10 @@ async function generateKey(clickId){
   });
 
   if(data.ok !== true || !data.key){
-   throw new Error(data.error || data.message || "Key generation failed");
+   throw new Error(data.error || "Verification is not completed yet");
   }
+
+  localStorage.removeItem(SESSION_KEY);
 
   loadingBox.classList.add("hidden");
   errorBox.classList.add("hidden");
@@ -226,11 +242,25 @@ async function generateKey(clickId){
   statusEl.textContent = "Your access key is ready!";
 
  }catch(error){
-  showError(error.message || "Key generation failed");
+  attempts++;
+
+  if(attempts < 4){
+   showLoading("Waiting for verification confirmation...");
+
+   setTimeout(()=>{
+    generateKey(clickId);
+   },5000);
+
+   return;
+  }
+
+  showError(
+   "Verification has not been confirmed yet. Complete the shortener and tap Check Again. " +
+   (error.message || "")
+  );
  }
 }
 
-/* COPY KEY */
 document.getElementById("copyBtn").addEventListener("click",async()=>{
  const key = document.getElementById("keyText").textContent;
 
@@ -238,32 +268,52 @@ document.getElementById("copyBtn").addEventListener("click",async()=>{
   await navigator.clipboard.writeText(key);
   document.getElementById("copyBtn").textContent = "Copied!";
  }catch{
-  const area = document.createElement("textarea");
-  area.value = key;
-  document.body.appendChild(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
-  document.getElementById("copyBtn").textContent = "Copied!";
+  showError("Clipboard unavailable. Please copy the key manually.");
  }
 });
 
-/* MAIN */
-async function init(){
- const params = new URLSearchParams(location.search);
- const clickId = params.get("click_id");
+document.getElementById("retryBtn").addEventListener("click",()=>{
+ const clickId = localStorage.getItem(SESSION_KEY);
 
- if(clickId){
-  if(!/^[a-fA-F0-9-]{16,200}$/.test(clickId)){
-   showError("Invalid verification session.");
-   return;
-  }
-
-  await generateKey(clickId);
+ if(!clickId){
+  showError("No pending verification session found.");
   return;
  }
 
- await startLootLabs();
+ attempts = 0;
+ generateKey(clickId);
+});
+
+document.getElementById("newSessionBtn").addEventListener("click",()=>{
+ localStorage.removeItem(SESSION_KEY);
+ location.href = location.pathname;
+});
+
+async function init(){
+ const params = new URLSearchParams(location.search);
+
+ // Prefer the ID returned in the URL, otherwise use saved session.
+ const urlClickId = params.get("click_id");
+
+ if(urlClickId && /^[a-f0-9]{64}$/i.test(urlClickId)){
+  localStorage.setItem(SESSION_KEY,urlClickId);
+ }
+
+ const savedClickId = localStorage.getItem(SESSION_KEY);
+
+ if(savedClickId){
+  if(!/^[a-f0-9]{64}$/i.test(savedClickId)){
+   localStorage.removeItem(SESSION_KEY);
+   showError("Invalid session. Start a new verification.");
+   return;
+  }
+
+  attempts = 0;
+  generateKey(savedClickId);
+  return;
+ }
+
+ startVerification();
 }
 
 init();
